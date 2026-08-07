@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aman Ahmad - Amazon Virtual Assistant Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #0b0f17;
+      color: #f3f4f6;
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 60px 20px 40px;
+      background: radial-gradient(circle at top, rgba(245, 158, 11, 0.08) 0%, rgba(11, 15, 23, 0) 70%);
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -1px;
+      margin-bottom: 8px;
+    }
+
+    .hero .subtitle {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #f59e0b;
+      margin-bottom: 35px;
+    }
+
+    /* Stats Section */
+    .stats-container {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .stat-card {
+      background: rgba(17, 24, 39, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 160px;
+    }
+
+    .stat-icon {
+      background: rgba(245, 158, 11, 0.1);
+      color: #f59e0b;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .stat-info {
+      text-align: left;
+    }
+
+    .stat-number {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #9ca3af;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
+      margin: 40px 0;
+    }
+
+    /* Portfolio Section Header */
+    .portfolio-header {
+      margin-bottom: 30px;
+    }
+
+    .tagline {
+      color: #f59e0b;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .portfolio-header h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .portfolio-header p {
+      color: #9ca3af;
+      font-size: 1rem;
+      max-width: 600px;
+      line-height: 1.5;
+    }
+
+    /* Filter Buttons */
+    .filter-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+
+    .filter-btn {
+      background: #111827;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #d1d5db;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: rgba(245, 158, 11, 0.5);
+      color: #ffffff;
+    }
+
+    .filter-btn.active {
+      background: #f59e0b;
+      color: #0b0f17;
+      border-color: #f59e0b;
+      font-weight: 600;
+    }
+
+    /* Supplier Sections & Standard Product Grid */
+    .supplier-section {
+      background: #111827;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 30px;
+    }
+
+    .supplier-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #f3f4f6;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 12px;
+    }
+
+    .badge {
+      background-color: rgba(255, 255, 255, 0.08);
+      color: #9ca3af;
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-weight: 500;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 16px;
+      background: #1f2937;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+
+    .product-card img {
+      max-width: 100%;
+      height: 150px;
+      object-fit: contain;
+      margin-bottom: 14px;
+      background-color: #ffffff;
+      padding: 8px;
+      border-radius: 6px;
+    }
+
+    .product-title {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #e5e7eb;
+      margin-bottom: 12px;
+      line-height: 1.4;
+      display: -webkit-box;
+      line-clamp: 2;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .product-asin {
+      font-size: 0.75rem;
+      color: #f59e0b;
+      font-family: monospace;
+      background: rgba(245, 158, 11, 0.1);
+      padding: 4px 8px;
+      border-radius: 4px;
+      border: 1px solid rgba(245, 158, 11, 0.2);
+      margin-top: auto;
+    }
+
+    /* Custom Styling for Padgettatoz Section */
+    .padgettatoz-style {
+      background: transparent;
+      border: none;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 0;
+    }
+
+    .padgettatoz-style .supplier-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+
+    .padgettatoz-style .supplier-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .padgettatoz-style .supplier-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #ffffff;
+      border: none;
+      padding-bottom: 0;
+      margin-bottom: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .padgettatoz-style .supplier-title::before {
+      content: '';
+      display: inline-block;
+      width: 4px;
+      height: 24px;
+      background-color: #f59e0b;
+      border-radius: 2px;
+    }
+
+    .padgettatoz-style .category-tag {
+      background-color: #2b1f10;
+      color: #f59e0b;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 14px;
+      border-radius: 16px;
+      width: fit-content;
+    }
+
+    .padgettatoz-style .product-count {
+      color: #6b7280;
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding-top: 6px;
+    }
+
+    .padgettatoz-style .product-grid {
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .padgettatoz-style .product-card {
+      background: #111622;
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      border-radius: 20px;
+      padding: 12px;
+      text-align: left;
+      align-items: flex-start;
+    }
+
+    .padgettatoz-style .image-container {
+      background-color: #ffffff;
+      border-radius: 14px;
+      height: 220px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .padgettatoz-style .image-container img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      background: transparent;
+      padding: 0;
+      margin-bottom: 0;
+      border-radius: 0;
+    }
+
+    .padgettatoz-style .card-body {
+      padding: 4px 8px 12px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      width: 100%;
+    }
+
+    .padgettatoz-style .product-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #e5e7eb;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .padgettatoz-style .product-asin-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #9ca3af;
+      margin-top: auto;
+      letter-spacing: 0.5px;
+    }
+
+    .padgettatoz-style .product-asin-pill span {
+      color: #6b7280;
+      font-weight: 700;
+      margin-right: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <h1>Aman Ahmad</h1>
+    <div class="subtitle">Amazon Virtual Assistant</div>
+
+    <div class="stats-container">
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-store"></i></div>
+        <div class="stat-info">
+          <div class="stat-number">7</div>
+          <div class="stat-label">Suppliers</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-box"></i></div>
+        <div class="stat-info">
+          <div class="stat-number">27</div>
+          <div class="stat-label">Products</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-tag"></i></div>
+        <div class="stat-info">
+          <div class="stat-number">5</div>
+          <div class="stat-label">Categories</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="divider"></div>
+
+    <!-- Portfolio Section Header -->
+    <div class="portfolio-header">
+      <div class="tagline">Portfolio</div>
+      <h2>Suppliers & managed catalog</h2>
+      <p>A snapshot of live brands and products I've researched, sourced, and listed across multiple Amazon categories.</p>
+    </div>
+
+    <!-- Category / Supplier Filters -->
+    <div class="filter-container">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="galaxy">Galaxy Wholesale</button>
+      <button class="filter-btn" data-filter="grosvenor">Grosvenor Wholesale</button>
+      <button class="filter-btn" data-filter="easho">Easho Wholesale</button>
+      <button class="filter-btn" data-filter="cherry">Cherry Cosmetics</button>
+      <button class="filter-btn" data-filter="very">Very Cosmetics</button>
+      <button class="filter-btn" data-filter="superdeal">Superdeal Wholesale</button>
+      <button class="filter-btn" data-filter="padgettatoz">Padgettatoz Wholesale</button>
+    </div>
+
+    <!-- Galaxy Wholesale Section -->
+    <div class="supplier-section" data-supplier="galaxy">
+      <div class="supplier-title">Galaxy Wholesale <span class="badge">3 Items</span></div>
+      <div class="product-grid">
+        <div class="product-card">
+          <img src="https://images-na.ssl-images-amazon.com/images/P/B000071LUC.01.MAIN._SCRM_.jpg" alt="BIC Velleda 1721 Whiteboard Markers">
+          <div class="product-title">BIC Velleda 1721 Whiteboard Markers</div>
+          <div class="product-asin">ASIN: B000071LUC</div>
+        </div>
+        <div class="product-card">
+          <img src="https://m.media-amazon.com/images/I/718OI5-GB4L._AC_SL1500_.jpg" alt="UHU White Tack Handy Re-usable">
+          <div class="product-title">UHU White Tack Handy Re-usable</div>
+          <div class="product-asin">ASIN: B000TAUOJ8</div>
+        </div>
+        <div class="product-card">
+          <img src="https://images-na.ssl-images-amazon.com/images/P/B000071LUQ.01.MAIN._SCRM_.jpg" alt="BIC Marking 2300">
+          <div class="product-title">BIC Marking 2300</div>
+          <div class="product-asin">ASIN: B000071LUQ</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grosvenor Wholesale Section -->
+    <div class="supplier-section" data-supplier="grosvenor">
+      <div class="supplier-title">Grosvenor Wholesale <span class="badge">4 Items</span></div>
+      <div class="product-grid">
+        <div class="product-card">
+          <img src="https://images-na.ssl-images-amazon.com/images/P/B000J65DXE.01.MAIN._SCRM_.jpg" alt="STAEDTLER 110-4B">
+          <div class="product-title">STAEDTLER 110-4B Tradition Graphite Pencil</div>
+          <div class="product-asin">ASIN: B000J65DXE</div>
+        </div>
+        <div class="product-card">
+          <img src="https://images-na.ssl-images-amazon.com/images/P/B000J66XUG.01.MAIN._SCRM_.jpg" alt="STAEDTLER 110-HB">
+          <div class="product-title">STAEDTLER 110-HB Tradition Graphite Pencil</div>
+          <div class="product-asin">ASIN: B000J66XUG</div>
+        </div>
+        <div class="product-card">
+          <img src="https://images-na.ssl-images-amazon.com/images/P/B000SHUQG8.01.MAIN._SCRM_.jpg" alt="STAEDTLER 110-2H">
+          <div class="product-title">STAEDTLER 110-2H Tradition Graphite Pencil</div>
+          <div class="product-asin">ASIN: B000SHUQG8</div>
+        </div>
+        <div class="product-card">
+          <img src="https://m.media-amazon.com/images/I/71IOsTT-HqL._AC_SL1500_.jpg" alt="STAEDTLER 110-2B">
+          <div class="product-title">STAEDTLER 110-2B Tradition Graphite Pencil</div>
+          <div class="product-asin">ASIN: B000SHUQB8</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Easho Wholesale Section -->
+    <div class="supplier-section" data-supplier="easho">
+      <div class="supplier-title">Easho Wholesale <span class="badge">3 Items</span></div>
+      <div class="product-grid">
+        <div class="product-card">
+          <img src="https://m.media-amazon.com/images/I/71FJTEAAHsL._AC_SL1500_.jpg" alt="SWAN ULTRA SLIM FILTERS">
+          <div class="product-title">SWAN ULTRA SLIM FILTERS - NEW - 6 PACKETS X 126</div>
+          <div class="product-asin">ASIN: B00DMJIFG2</div>
+        </div>
+        <div class="product-card">
+          <img src="https://images-na.ssl-images-amazon.com/images/P/B07S7VYXWF.01.MAIN._SCRM_.jpg" alt="Zoflora Spray">
+          <div class="product-title">Zoflora Linen Fresh Air & Fabric Mist Spray, 1 x 300ml</div>
+          <div class="product-asin">ASIN: B07S7VYXWF</div>
+        </div>
+        <div class="product-card">
+          <img src="https://m.media-amazon.com/images/I/51TsmBJUozL._AC_SL1500_.jpg" alt="Dr. Beckmann Spray">
+          <div class="product-title">Dr. Beckmann Starch & Easy Iron Spray, 500ml</div>
+          <div class="product-asin">ASIN: B00UFWUNUU</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cherry Cosmetics Section -->
+    <div class="supplier-section" data-supplier="cherry">
+      <div class="supplier-title">Cherry Cosmetics <span class="badge">5 Items</span></div>
+      <div class="product-grid">
+        <div class="product-card">
+          <img src="https://images-na.ssl-images-amazon.com/images/P/B0BNNQC627.01.MAIN._SCRM_.jpg" alt="Rimmel Lipstick">
+          <div class="product-title">Rimmel Mega Matte Liquid Lipstick 500 Fire Starter</div>
+          <div class="product-asin">ASIN: B0BNNQC627</div>
+        </div>
+        <div class="product-card">
+          <img src="https://images-na.ssl-images-amazon.com/images/P/B0015SB98S.01.MAIN._SCRM_.jpg" alt="Bourjois Mascara">
+          <div class="product-title">Bourjois Volume Glamour Mascara 06 Noir Ebene</div>
+          <div class="product-asin">ASIN: B0015SB98S</div>
+        </div>
+        <div class="product-card">
+          <img src="https://images-na.ssl-images-amazon.com/images/P/B09548CH16.01.MAIN._SCRM_.jpg" alt="Maybelline Pencil">
+          <div class="product-title">Maybelline Tattoo Liner Gel Pencil 971 Dark Granite</div>
+          <div class="product-asin">ASIN: B09548CH16</div>
+        </div>
+        <div class="product-card">
+          <img src="https://images-na.ssl-images-amazon.com/images/P/B09NQGQTZN.01.MAIN._SCRM_.jpg" alt="Maybelline Concealer">
+          <div class="product-title">Maybelline Super Stay Active Wear Concealer 15 Light</div>
+          <div class="product-asin">ASIN: B09NQGQTZN</div>
+        </div>
+        <div class="product-card">
+          <img src="https://images-na.ssl-images-amazon.com/images/P/B00284AO2K.01.MAIN._SCRM_.jpg" alt="Loreal Lipstick">
+          <div class="product-title">Loreal Color Riche Lipstick 255 Blush In Plum</div>
+          <div class="product-asin">ASIN: B00284AO2K</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Very Cosmetics Section -->
+    <div class="supplier-section" data-supplier="very">
+      <div class="supplier-title">Very Cosmetics <span class="badge">6 Items</span></div>
+      <div class="product-grid">
+        <div class="product-card">
+          <img src="https://images-na.ssl-images-amazon.com/images/P/B07H9DWVSC.01.MAIN._SCRM_.jpg" alt="Max Factor Lipstick">
+          <div class="product-title">Max Factor Lipfinity Velvet Matte Lipstick, Posh Pink - 3.5 ml</div>
+          <div class="product-asin">ASIN: B07H9DWVSC</div>
+        </div>
+        <div class="product-card">
+          <img src="https://images-na.ssl-images-amazon.com/images/P/B08PX24XZ8.01.MAIN._SCRM_.jpg" alt="RIMMEL LONDON Eyesally">
+          <div class="product-title">RIMMEL LONDON Eyesally 005</div>
+          <div class="product-asin">ASIN: B08PX24XZ8</div>
+        </div>
+        <div class="product-card">
+          <img src="https://images-na.ssl-images-amazon.com/images/P/B0073TEVQU.01.MAIN._SCRM_.jpg" alt="Maybelline Eye Shadow">
+          <div class="product-title">Maybelline Colour Tattoo 24 Hour Eye Shadow, Bronze num 35</div>
+          <div class="product-asin">ASIN: B0073TEVQU</div>
+        </div>
+        <div class="product-card">
+          <img src="https://images-na.ssl-images-amazon.com/images/P/B0CRYX9TDC.01.MAIN._SCRM_.jpg" alt="Rimmel London Primer">
+          <div class="product-title">Rimmel London Multi Tasker Primer 005 Medium</div>
+          <div class="product-asin">ASIN: B0CRYX9TDC</div>
+        </div>
+        <div class="product-card">
+          <img src="https://images-na.ssl-images-amazon.com/images/P/B07V7XWFZB.01.MAIN._SCRM_.jpg" alt="Max Factor Lipstick">
+          <div class="product-title">Max Factor Color Elixir Lipstick 095 Dusky Rose</div>
+          <div class="product-asin">ASIN: B07V7XWFZB</div>
+        </div>
+        <div class="product-card">
+          <img src="https://images-na.ssl-images-amazon.com/images/P/B0BFFXPF3X.01.MAIN._SCRM_.jpg" alt="Rimmel Eyeliner">
+          <div class="product-title">Rimmel Kind and Free Eyeliner, 006 Anime Blue</div>
+          <div class="product-asin">ASIN: B0BFFXPF3X</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Superdeal Wholesale Section -->
+    <div class="supplier-section" data-supplier="superdeal">
+      <div class="supplier-title">Superdeal Wholesale <span class="badge">3 Items</span></div>
+      <div class="product-grid">
+        <div class="product-card">
+          <img src="https://images-na.ssl-images-amazon.com/images/P/B000TAUOIY.01.MAIN._SCRM_.jpg" alt="UHU fabric glue">
+          <div class="product-title">UHU textile solvent free fabric glue 19ml</div>
+          <div class="product-asin">ASIN: B000TAUOIY</div>
+        </div>
+        <div class="product-card">
+          <img src="https://images-na.ssl-images-amazon.com/images/P/B0CK8KCGD9.01.MAIN._SCRM_.jpg" alt="Swirl Cleaner">
+          <div class="product-title">Swirl Liquid Jewellery Cleaner 145ml</div>
+          <div class="product-asin">ASIN: B0CK8KCGD9</div>
+        </div>
+        <div class="product-card">
+          <img src="https://m.media-amazon.com/images/I/71nhD3t4sWL._AC_SL1500_.jpg" alt="HENBRANDT Glow Sticks">
+          <div class="product-title">HENBRANDT Premium 15cm Glow Sticks Party Pack x 1 – 10</div>
+          <div class="product-asin">ASIN: B0FS1X8LHP</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Padgettatoz Wholesale Section -->
+    <div class="supplier-section padgettatoz-style" data-supplier="padgettatoz">
+      <div class="supplier-header">
+        <div class="supplier-title-group">
+          <div class="supplier-title">Padgettatoz Wholesale</div>
+          <div class="category-tag">Toys & Games</div>
+        </div>
+        <div class="product-count">3 products</div>
+      </div>
+
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="image-container">
+            <img src="https://m.media-amazon.com/images/I/51aUegsqd6L._AC_.jpg" alt="A - Z Pack 4 Classic Childrens Card Games Go Fish">
+          </div>
+          <div class="card-body">
+            <div class="product-title">A - Z Pack 4 Classic Childrens Card Games Go Fish</div>
+            <div class="product-asin-pill"><span>ASIN</span> B081FB38CS</div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="image-container">
+            <img src="https://m.media-amazon.com/images/I/81q0DUaD1dL._AC_SL1500_.jpg" alt="Funtime 55914 Rainbow Rainmaker Toy">
+          </div>
+          <div class="card-body">
+            <div class="product-title">Funtime 55914 Rainbow Rainmaker Toy</div>
+            <div class="product-asin-pill"><span>ASIN</span> B076NVHQ1X</div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="image-container">
+            <img src="https://m.media-amazon.com/images/I/710+IjTO-OS._AC_SL1500_.jpg" alt="Fun Time Pop Up Farmyard Friends, Yellow">
+          </div>
+          <div class="card-body">
+            <div class="product-title">Fun Time Pop Up Farmyard Friends, Yellow</div>
+            <div class="product-asin-pill"><span>ASIN</span> B00KL89EUI</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Filter Functionality
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const supplierSections = document.querySelectorAll('.supplier-section');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filterValue = btn.getAttribute('data-filter');
+
+        supplierSections.forEach(section => {
+          if (filterValue === 'all' || section.getAttribute('data-supplier') === filterValue) {
+            section.style.display = 'block';
+          } else {
+            section.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
